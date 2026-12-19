@@ -276,8 +276,8 @@
     <p>When using this dataset, please cite:</p>
     <blockquote>
       Davey, J. (2026). 
-      <em>Chengyu 成语 dataset: Native speaker intuitions for categorising Chinese idiomatic expressions</em>
-       [Dataset]. OSF.
+      <em>Chengyu dataset: Information and native speaker ratings</em>
+       [Data set]. Open Science Framework. 
       <a href="https://doi.org/10.17605/OSF.IO/3TDA7">https://doi.org/10.17605/OSF.IO/3TDA7</a>
     </blockquote>
     <h3>Primary research</h3>
@@ -300,7 +300,7 @@
     <p>Source information for all variables is provided below.</p>
     <p>
       <strong>Data availability</strong>
-      : This dataset is made freely available for non-commercial research and educational purposes, licensed under a Creative Commons CC-BY-NC 4.0 Licence.
+      : This dataset is made freely available for non-commercial research and educational purposes, licensed under a Creative Commons CC-BY-NC 4.0 Licence. Information derived from Jiao et al. (2011) is included with the permission of its authors.
     </p>
     <p>
       <strong>Coverage</strong>
@@ -366,11 +366,11 @@
     <h3>Version information</h3>
     <p>
       <strong>Dataset version</strong>
-      : 1.1
+      : 1.2
     </p>
     <p>
       <strong>Last updated</strong>
-      : 12/06/2026
+      : 19/12/2026
     </p>
     <p>
       <strong>Compiled by</strong>
@@ -381,6 +381,27 @@
       : main.gem4761@fastmail.com
     </p>
     <p>For questions about this dataset or to report errors, please contact main.gem4761@fastmail.com.</p>
+    <h3>Version history</h3>
+    <p>
+      <strong>Version 1.2 (19/12/2026)</strong>
+      : Two RC 3 variables were recalculated for the 48 expressions (
+      <code>chengyu_acceptability_prop_rc3</code>
+       and 
+      <code>dictionary_agreement_prop_rc3</code>
+      ) and one was replaced (
+      <code>reaction_time_ms_rc3</code>
+      ). The earlier values came from a different trial-exclusion rule (a 3 SD trim and no lower bound) and, for reaction times, from a geometric mean. The recalculated values use the exclusion rule described under RC 3 below, and reaction times are now arithmetic means. Acceptance proportions changed by up to 0.022 (20 of the 48 expressions differ at three decimal places) and reaction times changed for the 48 expressions. The variable 
+      <code>reaction_time_log_rc3</code>
+       was removed (the dataset now has 66 variables); log-transformed values can be calculated from the trial-level reaction times by transforming 
+      <code>reaction_time_ms_rc3</code>
+      . Documentation corrections: the dataset citation, the CCL corpus year (2025 throughout), and the description of 
+      <code>freq_level</code>
+      , which covers all 1,015 expressions.
+    </p>
+    <p>
+      <strong>Earlier versions</strong>
+      : 1.0 (16/01/2026) and 1.1 (12/06/2026).
+    </p>
     <h2>Expression information variables</h2>
     <h3>Core identifiers</h3>
     <h4>Expression</h4>
@@ -489,11 +510,11 @@
     </p>
     <p>
       <strong>Source</strong>
-      : Pleco Chinese Dictionary
+      : Pleco Inc. (2025)
     </p>
     <p>
       <strong>Definition</strong>
-      : English translation or gloss
+      : English translation
     </p>
     <p>
       <strong>Coverage</strong>
@@ -1488,7 +1509,11 @@
       <em>chengyu</em>
        and 48 non-
       <em>chengyu</em>
-      ) using keyboard responses.
+      ) using keyboard responses. The 48 non-dictionary stimuli are not part of this dataset.
+    </p>
+    <p>
+      <strong>Exclusion rules (all RC 3 variables)</strong>
+      : Two participants who responded slower than 3,000 ms on more than 20% of trials were excluded, leaving 59 participants. Trials faster than 200 ms (22 trials) or slower than 4,000 ms (148 trials) were then removed, leaving 5,408 analysed trials across all 96 expressions. The 48 dictionary-listed expressions in this dataset account for 2,719 of these trials. Each variable below is calculated from these trials.
     </p>
     <h4>Chengyu acceptability proportion (RC 3)</h4>
     <p>
@@ -1502,7 +1527,7 @@
     </p>
     <p>
       <strong>Definition</strong>
-      : Proportion of participants who judged the expression as a 
+      : Proportion of valid trials in which the expression was judged to be a 
       <em>chengyu</em>
     </p>
     <p>
@@ -1536,13 +1561,19 @@
     </p>
     <p>
       <strong>Definition</strong>
-      : Proportion of participants whose 
+      : Proportion of valid trials in which the participant's 
       <em>chengyu</em>
        judgement matched the authoritative dictionary classification
     </p>
     <p>
       <strong>Measurement</strong>
-      : Binary (agrees/disagrees) for each participant, calculated post-hoc by comparing participant judgement to dictionary status, then aggregated as proportion
+      : Binary (agrees/disagrees) for each trial, calculated post-hoc by comparing the judgement to dictionary status, then aggregated as proportion
+    </p>
+    <p>
+      <strong>Note</strong>
+      : All 48 expressions in this dataset are dictionary-listed, so this variable equals 
+      <code>chengyu_acceptability_prop_rc3</code>
+       for every expression
     </p>
     <p>
       <strong>Coverage</strong>
@@ -1561,38 +1592,19 @@
     </p>
     <p>
       <strong>Definition</strong>
-      : Mean time from expression presentation to keyboard response
+      : Arithmetic mean time from expression presentation to keyboard response
     </p>
     <p>
       <strong>Measurement</strong>
-      : Milliseconds. Overall mean RT=1,133ms, median RT=914ms. Outlier trials (&gt;4,000ms or &gt;3 SD from participant mean) excluded
+      : Milliseconds, rounded to the nearest whole number, averaged over valid trials. Across all 96 expressions the mean RT is 1,153ms (SD = 676ms) and the median RT is 921ms; across the 48 dictionary-listed expressions the mean is 1,119ms
     </p>
     <p>
       <strong>Note</strong>
-      : Fast RTs suggest predominantly intuitive rather than deliberative processing
+      : Fast RTs suggest predominantly intuitive rather than deliberative processing. Versions 1.0 and 1.1 of this dataset reported geometric means for this variable
     </p>
     <p>
       <strong>Coverage</strong>
-      : n=48 expressions (averaged across 59 participants = 5,385 valid trials after outlier removal)
-    </p>
-    <br/>
-    <h4>Reaction time log (RC 3)</h4>
-    <p>
-      <strong>Variable name</strong>
-      : 
-      <code>reaction_time_log_rc3</code>
-    </p>
-    <p>
-      <strong>Source</strong>
-      : RC 3 (derived)
-    </p>
-    <p>
-      <strong>Definition</strong>
-      : Log-transformed reaction times
-    </p>
-    <p>
-      <strong>Coverage</strong>
-      : n=48
+      : n=48 expressions (2,719 valid trials from 59 participants)
     </p>
     <br/>
     <h4>Compositionality (RC 3)</h4>
@@ -1816,7 +1828,11 @@
     </p>
     <br/>
     <h2>Frequency corpus details</h2>
-    <p>Raw frequency data comes from four major Chinese corpora. Each corpus has different strengths and coverage patterns, which is why normalised frequency measures (per million characters) are provided to enable direct comparison. The composite frequency classification (for RC 3) used multiple sources to ensure robust categorisation.</p>
+    <p>
+      Raw frequency data comes from four major Chinese corpora. Each corpus has different strengths and coverage patterns, which is why normalised frequency measures (per million characters) are provided to enable direct comparison. The composite frequency classification (
+      <code>freq_level</code>
+      ) used multiple sources to ensure robust categorisation.
+    </p>
     <h3>BCC (BLCU Chinese Corpus)</h3>
     <ul>
       <li>
@@ -1846,7 +1862,7 @@
     <ul>
       <li>
         <strong>Size</strong>
-        : 4.75 billion characters (modern Chinese portion of 2024 version; total corpus including classical Chinese and bilingual texts: 6 billion characters)
+        : 4.75 billion characters (modern Chinese portion of 2025 version; total corpus including classical Chinese and bilingual texts: 6 billion characters)
       </li>
       <li>
         <strong>Content</strong>
@@ -1854,7 +1870,7 @@
       </li>
       <li>
         <strong>Year compiled</strong>
-        : 2024 version (earlier versions: 2003-2014)
+        : 2025 version (earlier versions: 2003-2014)
       </li>
       <li>
         <strong>Reference</strong>
@@ -1942,7 +1958,11 @@
         , but all four corpora have gaps
       </li>
     </ul>
-    <p>For these reasons, the normalised frequencies (per million characters) enable meaningful comparison across corpora, and the composite frequency classification used for RC 3 provides a more robust measure than any single corpus.</p>
+    <p>
+      For these reasons, the normalised frequencies (per million characters) enable meaningful comparison across corpora, and the composite frequency classification (
+      <code>freq_level</code>
+      ) provides a more robust measure than any single corpus.
+    </p>
     <h2>References</h2>
     <p>
       "Chengyu Da Cidian" editorial board 《成语大词典》编委会 (Ed.). (2020). 
@@ -1959,15 +1979,9 @@
     </p>
     <p>
       Davey, J. (2026). 
-      <em>Chengyu 成语 dataset: Native speaker intuitions for categorising Chinese idiomatic expressions</em>
-       [Dataset]. OSF. 
+      <em>Chengyu dataset: Information and native speaker ratings</em>
+       [Data set]. Open Science Framework. 
       <a href="https://doi.org/10.17605/OSF.IO/3TDA7">https://doi.org/10.17605/OSF.IO/3TDA7</a>
-    </p>
-    <p>
-      Ganon-Davey, J. (2026). 
-      <em>What makes a chengyu? Native speaker intuitions for categorising Chinese idiomatic expressions</em>
-       [PhD thesis, Australian National University]. ANU Open Research Repository. 
-      <a href="https://doi.org/10.25911/XSK9-E083">https://doi.org/10.25911/XSK9-E083</a>
     </p>
     <p>
       Dictionary Editing Office, Institute of Linguistics, Chinese Academy of Social Sciences 中国社会科学院语言研究所词典编辑室. (2014). 
@@ -1975,6 +1989,12 @@
        现代汉语词典 [
       <em>Contemporary Chinese dictionary</em>
       ] (6th ed.). Shangwu Yinshuguan 商务印书馆 [Commercial Press].
+    </p>
+    <p>
+      Ganon-Davey, J. (2026). 
+      <em>What makes a chengyu? Native speaker intuitions for categorising Chinese idiomatic expressions</em>
+       [PhD thesis, Australian National University]. ANU Open Research Repository. 
+      <a href="https://doi.org/10.25911/XSK9-E083">https://doi.org/10.25911/XSK9-E083</a>
     </p>
     <p>
       Graff, D., &amp; Chen, K. (2003). 
@@ -2102,7 +2122,7 @@
       <a href="https://doi.org/10.3389/fpsyg.2022.796784">https://doi.org/10.3389/fpsyg.2022.796784</a>
     </p>
     <div class="footer">
-      <p>Dataset version 1.1 | Last updated: 12/06/2026</p>
+      <p>Dataset version 1.2 | Last updated: 19/12/2026</p>
     </div>
   </div>
 </body>
